@@ -77,7 +77,7 @@ function ATM({data,save,refresh,cloud}){
  useEffect(()=>()=>{stream.current?.getTracks().forEach(t=>t.stop());clearInterval(faceTimer.current)},[]);useEffect(()=>{if(streaming&&video.current&&stream.current)video.current.srcObject=stream.current},[streaming]);
  function key(k){if(k==='CLEAR'){setValue('');setAmount('');setOtp('')}else if(k==='ENTER'){if(step==='welcome')verifyCard();else if(step==='otp')verifyOtp()}else setValue(v=>(v+k).slice(0,24))}
  async function verifyCard(){setMessage('');const card=digits(value);let found;
-   if(cloud){const {data:result,error}=await supabase.functions.invoke('lookup-card',{body:{card_number:card}});if(error||!result?.ok){setMessage(result?.error||'Card not found or inactive. Check the number and try again.');return}found=data.customers.find(c=>c.id===result.customer.id)||result.customer;}
+   if(cloud){const {data:result,error}=await supabase.functions.invoke('lookup-card',{body:{card_number:card}});if(error||!result?.ok){found=data.customers.find(c=>c.card===card&&c.status==='active');if(!found){setMessage(error?'Cloud card lookup is unavailable. Deploy the lookup-card Edge Function, then try again.':result?.error||'Card not found or inactive. Check the number and try again.');return}setMessage('Cloud lookup is unavailable; using the local demo record on this device.')}else found=data.customers.find(c=>c.id===result.customer.id)||result.customer;}
    else found=data.customers.find(c=>c.card===card&&c.status==='active');
    if(!found){setMessage('Card not found or inactive. Check the number and try again.');return}setCustomer(found);setStep('face');setValue('');setFaceFail(false);setFaceStatus('waiting');
  }
