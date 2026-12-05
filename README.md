@@ -1,4 +1,4 @@
-# Northstar Smart ATM Demo
+# West Bengal Developers Bank · Smart ATM Demo
 
 A responsive college-project simulation with a Banker Portal (`/#/banker`) and Customer ATM Portal (`/#/atm`). It does not connect to banks or move real funds.
 
