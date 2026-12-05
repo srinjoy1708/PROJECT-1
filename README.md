@@ -16,7 +16,7 @@ A responsive college-project simulation with a Banker Portal (`/#/banker`) and C
 2. In this folder run `npm install`, then `npm run dev`.
 3. Open the URL Vite prints. Banker: `/#/banker`; customer ATM: `/#/atm`.
 4. Demo banker login: `EMP-1001` / `Banker@123`.
-5. Create a customer in the Banker Portal, then use the generated debit card number in the ATM. The default demo PIN is `2468` unless you change it during account creation.
+5. Create a customer in the Banker Portal, then use the generated debit card number in the ATM. Set a 4–6 digit ATM PIN during account creation.
 
 To exercise the full workflow, sign in to Banker, create an account with synthetic details, then open the ATM portal in the same browser and use the generated card. For camera testing, use `localhost` or HTTPS and allow camera permission.
 
