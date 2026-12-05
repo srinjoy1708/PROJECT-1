@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c1e32">
+  <title>Help & setup · West Bengal Developers Bank</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#203247;font:15px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}.top{background:#0c1e32;color:#fff;padding:22px max(24px,calc((100% - 850px)/2));font-weight:700;letter-spacing:.04em}.wrap{max-width:850px;margin:34px auto;padding:0 22px 50px}.card{background:#fff;border:1px solid #e3e9f0;border-radius:12px;padding:26px 30px;margin:16px 0;box-shadow:0 4px 20px #1b385408}h1{font-size:28px;margin:0 0 5px}h2{font-size:18px;margin:0 0 10px}p,li{color:#526579}code{background:#eef3f8;border-radius:4px;padding:2px 6px;color:#214f8a}.pill{display:inline-block;border-radius:20px;background:#edf4ff;color:#2460c5;font-size:12px;padding:3px 10px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.actions a{background:#2463df;color:#fff;text-decoration:none;padding:9px 13px;border-radius:6px;font-size:13px}.muted{font-size:13px;color:#8593a2}.warning{border-left:3px solid #dca637;padding:8px 12px;background:#fff9eb}
+  </style>
+</head>
+<body>
+  <header class="top">WEST BENGAL DEVELOPERS BANK <span class="pill">EDUCATIONAL DEMO</span></header>
+  <main class="wrap">
+    <h1>Help & setup</h1>
+    <p class="muted">Quick guide to the banker and customer ATM demonstration.</p>
+    <section class="card">
+      <h2>Try the demo</h2>
+      <ol>
+        <li>Open Banker Portal and sign in with employee ID <code>EMP-1001</code> and password <code>Banker@123</code>.</li>
+        <li>Open a new account using synthetic customer details. The demo PIN is prefilled as <code>2468</code>; you can change it before creating the account.</li>
+        <li>In the customer table, use the <b>Debit Card Number</b> column for ATM sign-in. The account number is a separate number.</li>
+        <li>In Customer ATM, enter the debit card number. After facial/OTP sign-in, a PIN is required before balance enquiries, deposits, and withdrawals.</li>
+      </ol>
+      <p>Seed demo card: <code>4829 1234 1234 5678</code>. Seed account: <code>2026 1234 0001 2345</code>. Seed PIN: <code>2468</code>.</p>
+      <div class="actions"><a href="/#/banker">Open Banker Portal</a><a href="/#/atm">Open Customer ATM</a></div>
+    </section>
+    <section class="card">
+      <h2>Local demo and cloud data</h2>
+      <p>When the header shows <b>Local demo</b>, data is stored in this browser only. A different device/browser will not see those records.</p>
+      <p>Cloud mode requires a configured Supabase project and the server-side Edge Functions. The project schema is in <code>supabase/schema.sql</code>; do not put a service-role key in browser settings.</p>
+      <p class="warning">Use synthetic names, photos, and contact details only. This app is not a real banking or biometric security system.</p>
+    </section>
+    <p class="muted">Camera access requires HTTPS (or localhost) and browser permission. If face matching is unavailable, choose the OTP demo alternative.</p>
+  </main>
+</body>
+</html>
