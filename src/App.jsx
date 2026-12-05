@@ -13,9 +13,11 @@ const freshData = () => ({customers:[],transactions:[]});
 function readLocal(){try{return JSON.parse(localStorage.getItem('smartatm-demo-v1'))||freshData()}catch{return freshData()}}
 function writeLocal(d){localStorage.setItem('smartatm-demo-v1',JSON.stringify(d))}
 function demoSeed(){
- const data=readLocal(); if(data.customers.length){let changed=false;for(const c of data.customers){if(digits(c.account).length!==16){c.account=c.card==='4829123412345678'?'2026123400012345':digits(c.account).slice(-16).padStart(16,'0');changed=true}}if(changed)writeLocal(data);return data;}
- const now=new Date().toISOString(); const c={id:id(),name:'Aarav Mehta',parent:'Rohan Mehta',address:'14 Lakeview Road, Pune',phone:'9876543210',email:'aarav.demo@example.test',dob:'2001-08-14',gender:'Male',occupation:'Student',type:'Savings',nominee:'Mira Mehta',relationship:'Mother',nomineePhone:'9876501234',account:'2026123400012345',card:'4829123412345678',pin:'2468',balance:24500,status:'active',created:now,photo:'',docs:[],expires:new Date(Date.now()+90*864e5).toISOString()};
- data.customers=[c]; data.transactions=[{id:id(),customerId:c.id,type:'Deposit',amount:25000,balance:25000,date:new Date(Date.now()-864e5*2).toISOString()},{id:id(),customerId:c.id,type:'Withdrawal',amount:500,balance:24500,date:new Date(Date.now()-864e5).toISOString()}]; writeLocal(data); return data;
+ const data=readLocal();let changed=false;
+ const trialIds=new Set(data.customers.filter(c=>c.card==='4829123412345678'&&c.email==='aarav.demo@example.test').map(c=>c.id));
+ if(trialIds.size){data.customers=data.customers.filter(c=>!trialIds.has(c.id));data.transactions=data.transactions.filter(t=>!trialIds.has(t.customerId));changed=true;}
+ for(const c of data.customers){if(digits(c.account).length!==16){c.account=digits(c.account).slice(-16).padStart(16,'0');changed=true}}
+ if(changed)writeLocal(data);return data;
 }
 function useBankData(){
  const [data,setData]=useState(()=>demoSeed()); const [ready,setReady]=useState(!supabase); const [error,setError]=useState('');
